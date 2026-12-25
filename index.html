@@ -762,7 +762,7 @@ html,body{margin:0;background:#f4f7f8}
   }
   const syncTokenFromHash=()=>{const m=location.hash.match(/^#sync=([^#]+)$/);return m?m[1]:''};
   const clearSyncHash=()=>{if(location.hash)history.replaceState(null,'',location.href.split('#')[0])};
-  const saveFile=(name,content,mime)=>{};
+  const saveFile=(name,content,mime)=>{
     const url=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=name;root.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
